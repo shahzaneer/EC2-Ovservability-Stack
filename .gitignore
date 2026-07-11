@@ -1,0 +1,16 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# Environment secrets
+.env
+stage/terraform.tfvars.example
+stage/SETUP.md
+stage/.env.example
+
+# IDE
+.vscode/

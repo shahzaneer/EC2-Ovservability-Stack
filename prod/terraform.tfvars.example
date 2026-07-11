@@ -1,0 +1,26 @@
+# =============================================================================
+# EC2 ALERTS — PRODUCTION (terraform.tfvars)
+#
+# Copy to terraform.tfvars and fill in all placeholder values.
+# =============================================================================
+
+aws_region = "us-east-2"
+
+# TODO: Run this command against the PRODUCTION account to discover instances:
+#   aws ec2 describe-instances --region us-east-2 \
+#     --filters "Name=instance-state-name,Values=running" \
+#     --query "Reservations[*].Instances[*].{Id:InstanceId,Name:Tags[?Key=='Name'].Value|[0],Type:InstanceType}" \
+#     --output table
+#
+# Exclude any instances belonging to EKS managed node groups.
+target_instance_ids = [
+  "<PLACEHOLDER_i-xxxxxxxxxxxxxxxxx>",
+  "<PLACEHOLDER_i-xxxxxxxxxxxxxxxxx>",
+]
+
+# Slack → Administration → Workspace settings → Team ID
+# May differ from staging if production uses a separate Slack workspace.
+slack_team_id = "<CHANGE_ME>"
+
+# Production alert channel ID
+slack_channel_id = "<CHANGE_ME>"
