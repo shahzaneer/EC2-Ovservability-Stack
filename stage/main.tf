@@ -1,12 +1,12 @@
 # =============================================================================
-# EC2 ALERTS — STAGE (us-east-2)
+# EC2 ALERTS -- STAGE (us-east-2)
 #
 # Thin wrapper that calls the reusable ec2-alerts module with staging
 # instance IDs.  All alarm logic lives in ../modules/ec2-alerts.
 #
 # EKS managed node groups (example-eks-staging-*) are automatically
 # excluded via the aws:eks:cluster-name tag filter in data.tf +
-# setsubtract in locals.tf — no manual filtering required.
+# setsubtract in locals.tf -- no manual filtering required.
 # =============================================================================
 
 terraform {

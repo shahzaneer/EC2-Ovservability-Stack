@@ -1,5 +1,5 @@
 # =============================================================================
-# EC2 ALERTS — STAGE VARIABLES
+# EC2 ALERTS -- STAGE VARIABLES
 # =============================================================================
 
 variable "aws_region" {
@@ -13,7 +13,7 @@ variable "target_instance_ids" {
     List of EC2 instance IDs to monitor.
     EKS managed node-group instances (tagged with aws:eks:cluster-name) are
     automatically excluded at plan time by data.tf + locals.tf.  You can
-    safely paste the full output of `aws ec2 describe-instances` — the
+    safely paste the full output of `aws ec2 describe-instances` -- the
     filter removes example-eks-staging-* nodes automatically.
   EOT
   type        = list(string)

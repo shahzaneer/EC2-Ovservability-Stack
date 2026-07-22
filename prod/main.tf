@@ -1,5 +1,5 @@
 # =============================================================================
-# EC2 ALERTS — PRODUCTION (us-east-2)
+# EC2 ALERTS -- PRODUCTION (us-east-2)
 #
 # Thin wrapper that calls the reusable ec2-alerts module with production
 # instance IDs. All alarm logic lives in ../modules/ec2-alerts.

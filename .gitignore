@@ -8,9 +8,6 @@
 
 # Environment secrets
 .env
-stage/terraform.tfvars.example
-stage/SETUP.md
-stage/.env.example
 
 # IDE
 .vscode/

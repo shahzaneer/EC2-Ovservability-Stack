@@ -1,4 +1,4 @@
-# EC2 Alerts — Terraform Monitoring & Slack Alerting
+# EC2 Alerts -- Terraform Monitoring & Slack Alerting
 
 CloudWatch alarms for EC2 instances, delivered to Slack via SNS + AWS Chatbot.
 Five alarms per instance: **Status Check**, **CPU**, **RAM**, **Disk**, and **Network**.
@@ -24,8 +24,8 @@ Five alarms per instance: **Status Check**, **CPU**, **RAM**, **Disk**, and **Ne
           │
           ▼
  ┌──────────────────┐
- │   AWS Chatbot     │  IAM role → CloudWatchReadOnlyAccess
- │ (Slack config)    │  Resolves InstanceId → Name tag for rich cards
+ │   AWS Chatbot     │  IAM role -> CloudWatchReadOnlyAccess
+ │ (Slack config)    │  Resolves InstanceId -> Name tag for rich cards
  └────────┬─────────┘
           │
           ▼
@@ -39,15 +39,15 @@ Five alarms per instance: **Status Check**, **CPU**, **RAM**, **Disk**, and **Ne
 ```
 ec2-alerts/
 ├── modules/
-│   └── ec2-alerts/                # Reusable module — all logic lives here
-│       ├── main.tf                #   SNS, IAM, Chatbot, 4× CloudWatch alarms
+│   └── ec2-alerts/                # Reusable module -- all logic lives here
+│       ├── main.tf                #   SNS, IAM, Chatbot, 4x CloudWatch alarms
 │       ├── cwagent.tf             #   CWAgent: IAM policy, SSM install & start
 │       ├── variables.tf           #   environment, target_instance_ids, slack_*
 │       └── outputs.tf             #   ARNs, monitored instances, alarm count
 ├── stage/                         # Staging environment (gitignored: tfvars, .env, SETUP.md)
 │   ├── main.tf                    #   Module call + EKS exclusion check
 │   ├── data.tf                    #   Discover running instances & EKS nodes
-│   ├── locals.tf                  #   setsubtract — remove EKS nodes from targets
+│   ├── locals.tf                  #   setsubtract -- remove EKS nodes from targets
 │   ├── variables.tf               #   Environment variables
 │   └── outputs.tf                 #   Alarm/output ARNs + excluded EKS node IDs
 ├── prod/                          # Production environment
@@ -68,7 +68,7 @@ new environment, you must create them from scratch:
 | :-- | :-- | :-- |
 | `terraform.tfvars` | Both `stage/` and `prod/` | Instance IDs, AWS region, Slack credentials. Copy the structure from `prod/terraform.tfvars.example` and adapt. |
 | `.env` | Both `stage/` and `prod/` | `TF_VAR_slack_team_id` and `TF_VAR_slack_channel_id`. Source before running Terraform. |
-| `SETUP.md` | `stage/` | Local runbook — instance inventory, checklists, and verification commands. |
+| `SETUP.md` | `stage/` | Local runbook -- instance inventory, checklists, and verification commands. |
 
 The only checked-in `.example` is `prod/terraform.tfvars.example` (clean
 placeholders). Use it as a template for both environments.
@@ -78,10 +78,10 @@ placeholders). Use it as a template for both environments.
 EKS managed node-group instances can be automatically excluded from monitoring
 at plan time. The pattern:
 
-1. **`data.tf`** — query the EC2 API for all running instances carrying the
+1. **`data.tf`** -- query the EC2 API for all running instances carrying the
    `aws:eks:cluster-name` tag (applied automatically by EKS at launch).
-2. **`locals.tf`** — `setsubtract` removes EKS node IDs from `target_instance_ids`.
-3. **`main.tf`** — pass `tolist(local.filtered_instance_ids)` to the module
+2. **`locals.tf`** -- `setsubtract` removes EKS node IDs from `target_instance_ids`.
+3. **`main.tf`** -- pass `tolist(local.filtered_instance_ids)` to the module
    instead of `var.target_instance_ids` directly.
 4. A **`check` block** fails the plan if the filtered list is empty.
 
@@ -90,7 +90,7 @@ environment, copy `stage/data.tf` and `stage/locals.tf`, and update the
 environment's `main.tf` to use the filtered locals.
 
 When the pattern is in place, you can safely paste the full output of
-`aws ec2 describe-instances` into your `tfvars` file — EKS nodes are
+`aws ec2 describe-instances` into your `tfvars` file -- EKS nodes are
 stripped automatically.
 
 ## CloudWatch Agent
@@ -113,7 +113,7 @@ and work without the agent.
 running (managed AMIs include it by default).
 
 Without the agent, RAM and Disk alarms stay in `INSUFFICIENT_DATA` and do not
-trigger — no false alarms.
+trigger -- no false alarms.
 
 ### Agent Config (stored in SSM Parameter Store)
 
@@ -136,15 +136,15 @@ Per monitored EC2 instance:
 
 | Item | Calculation | Monthly |
 | ---- | ----------- | ------- |
-| Custom metrics (RAM + Disk) | 2 metrics × $0.30 | $0.60 |
-| CloudWatch alarms (5) | 5 alarms × $0.10 | $0.50 |
-| PutMetricData API ingestion | (4,320 calls ÷ 1,000) × $0.01 | $0.04 |
+| Custom metrics (RAM + Disk) | 2 metrics x $0.30 | $0.60 |
+| CloudWatch alarms (5) | 5 alarms x $0.10 | $0.50 |
+| PutMetricData API ingestion | (4,320 calls ÷ 1,000) x $0.01 | $0.04 |
 | SNS notifications | $0.50/million | Negligible |
-| AWS Chatbot → Slack | Free | $0 |
+| AWS Chatbot -> Slack | Free | $0 |
 | **Total** | | **~$1.14** |
 
 Status Check, CPU, and Network use native EC2 metrics (free). The 4,320 API calls/month
-comes from 2 custom metrics × 1,440 samples/day × 30 days at 60-second
+comes from 2 custom metrics x 1,440 samples/day x 30 days at 60-second
 intervals.
 
 ## Prerequisites
@@ -155,7 +155,7 @@ intervals.
 | AWS provider ≥ 5.0 | Required for `aws_chatbot_slack_channel_configuration` |
 | AWS credentials | Env vars, `~/.aws/credentials`, or IAM instance role |
 | SSM agent on EC2 instances | Included in managed AMIs by default |
-| Slack workspace | Team ID from Slack Admin → About This Workspace |
+| Slack workspace | Team ID from Slack Admin -> About This Workspace |
 
 ## Getting Started
 
@@ -168,8 +168,8 @@ cat > .env << 'EOF'
 TF_VAR_slack_team_id=T...
 TF_VAR_slack_channel_id=C...
 EOF
-# T...  ← Slack Admin → About This Workspace
-# C...  ← Channel → Copy Link → extract from URL
+# T...  ← Slack Admin -> About This Workspace
+# C...  ← Channel -> Copy Link -> extract from URL
 ```
 
 ### 2. Discover instances
@@ -206,5 +206,5 @@ terraform apply
 | Disk High | `disk_used_percent` | Maximum | 10 min | > 80% |
 | Network High | `NetworkOut` | Sum | 10 min | > 10 GB (configurable) |
 
-All alarms use `treat_missing_data = "notBreaching"` — stopped instances or a
+All alarms use `treat_missing_data = "notBreaching"` -- stopped instances or a
 missing agent will not trigger false positives.

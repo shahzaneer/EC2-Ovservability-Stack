@@ -1,5 +1,5 @@
 # =============================================================================
-# EC2 ALERTS — STAGE LOCALS
+# EC2 ALERTS -- STAGE LOCALS
 #
 # Programmatic exclusion of EKS managed node-group instances (example-eks-*).
 # Any instance ID present in both target_instance_ids and the EKS node set
@@ -18,7 +18,7 @@ locals {
   )
 
   # ---------------------------------------------------------------------------
-  # The final, safe list — target_instance_ids minus any EKS managed nodes.
+  # The final, safe list -- target_instance_ids minus any EKS managed nodes.
   # This is the list the ec2-alerts module actually receives.
   # ---------------------------------------------------------------------------
   filtered_instance_ids = setsubtract(
@@ -27,7 +27,7 @@ locals {
   )
 
   # ---------------------------------------------------------------------------
-  # Guard: fail fast if the filtered list is empty — this means either the
+  # Guard: fail fast if the filtered list is empty -- this means either the
   # tfvars file is empty or every listed instance is an EKS node.
   # ---------------------------------------------------------------------------
   _non_empty_check = length(local.filtered_instance_ids) > 0

@@ -1,5 +1,5 @@
 # =============================================================================
-# CLOUDWATCH AGENT — Install, Configure & Start via SSM
+# CLOUDWATCH AGENT -- Install, Configure & Start via SSM
 #
 # The CWAgent is required for RAM and Disk alarms (CPU/Network use native
 # EC2 metrics and work without any agent).
@@ -8,7 +8,7 @@
 #   1. Attach CloudWatchAgentServerPolicy to each instance's IAM role
 #   2. Install the AmazonCloudWatchAgent package via SSM
 #   3. Fetch config from SSM Parameter Store & start the agent as a
-#      systemd service — it runs continuously, publishing mem_used_percent
+#      systemd service -- it runs continuously, publishing mem_used_percent
 #      and disk_used_percent every 60 seconds
 #
 # Idempotent: re-applying Terraform is safe.  Install skips if the
@@ -25,7 +25,7 @@ data "aws_instance" "targets" {
 }
 
 # ---------------------------------------------------------------------------
-# Resolve instance profiles → IAM role names
+# Resolve instance profiles -> IAM role names
 # ---------------------------------------------------------------------------
 data "aws_iam_instance_profile" "profiles" {
   for_each = toset(var.target_instance_ids)
@@ -37,7 +37,7 @@ data "aws_iam_instance_profile" "profiles" {
 }
 
 locals {
-  # Map of InstanceId → IAM role name
+  # Map of InstanceId -> IAM role name
   cwagent_role_names = {
     for id, profile in data.aws_iam_instance_profile.profiles :
     id => profile.role_name
@@ -63,8 +63,8 @@ resource "aws_iam_role_policy_attachment" "cwagent" {
 #
 # The config tells the agent which metrics to collect.  We collect only
 # what our alarms need:
-#   mem  — mem_used_percent   (RAM alarm)
-#   disk — disk_used_percent  (Disk alarm, root partition only)
+#   mem  -- mem_used_percent   (RAM alarm)
+#   disk -- disk_used_percent  (Disk alarm, root partition only)
 #
 # {instance_id} is a CWAgent template variable auto-resolved at runtime
 # so each instance gets its own InstanceId dimension.
@@ -78,9 +78,7 @@ resource "aws_ssm_parameter" "cwagent_config" {
       run_as_user                 = "root"
     }
     metrics = {
-      append_dimensions = {
-        InstanceId = "$${aws:InstanceId}"
-      }
+      aggregation_dimensions = [["InstanceId"]]
       metrics_collected = {
         mem = {
           measurement = ["mem_used_percent"]
@@ -101,7 +99,7 @@ resource "aws_ssm_parameter" "cwagent_config" {
 }
 
 # ---------------------------------------------------------------------------
-# SSM Association — Install the CloudWatch Agent package
+# SSM Association -- Install the CloudWatch Agent package
 #
 # Uses the AWS-managed SSM document AWS-ConfigureAWSPackage.
 # Idempotent: Install is a no-op if the package is already present.
@@ -121,7 +119,7 @@ resource "aws_ssm_association" "install_cwagent" {
 }
 
 # ---------------------------------------------------------------------------
-# SSM Association — Start the agent with the config from SSM
+# SSM Association -- Start the agent with the config from SSM
 #
 # fetch-config pulls the JSON from ssm:/cwagent/{env}/... and writes
 # it to /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json.

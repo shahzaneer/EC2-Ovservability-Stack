@@ -1,5 +1,5 @@
 # =============================================================================
-# EC2 ALERTS MODULE — VARIABLES
+# EC2 ALERTS MODULE -- VARIABLES
 # =============================================================================
 
 variable "environment" {
@@ -7,8 +7,8 @@ variable "environment" {
   type        = string
 
   validation {
-    condition     = can(regex("^(staging|production)$", var.environment))
-    error_message = "environment must be either \"staging\" or \"production\""
+    condition     = can(regex("^(staging|production|sandbox)$", var.environment))
+    error_message = "environment must be \"staging\", \"production\", or \"sandbox\""
   }
 }
 
@@ -24,12 +24,12 @@ variable "network_threshold_bytes" {
 }
 
 variable "slack_team_id" {
-  description = "Slack workspace/team ID for AWS Chatbot integration. Found at: Slack Admin → About This Workspace → Team ID. Format: T0123456789."
+  description = "Slack workspace/team ID for AWS Chatbot integration. Found at: Slack Admin -> About This Workspace -> Team ID. Format: T0123456789."
   type        = string
   sensitive   = true
 }
 
 variable "slack_channel_id" {
-  description = "Slack channel ID where alerts are posted. Right-click the channel → Copy Link → extract ID from URL. Format: C0123456789."
+  description = "Slack channel ID where alerts are posted. Right-click the channel -> Copy Link -> extract ID from URL. Format: C0123456789."
   type        = string
 }

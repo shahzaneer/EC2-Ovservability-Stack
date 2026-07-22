@@ -1,0 +1,15 @@
+# =============================================================================
+# EC2 ALERTS — SANDBOX (terraform.tfvars)
+#
+# Slack credentials live in .env (git-ignored) as TF_VAR_* variables.
+# Copy .env.example → .env, fill in values, then source before applying:
+#   source .env
+# =============================================================================
+
+aws_region = "us-east-2"
+
+# TODO: Create a test EC2 instance first, then paste its ID here.
+# Use the command in SETUP.md to discover it after creation.
+target_instance_ids = [
+  "<PLACEHOLDER_i-xxxxxxxxxxxxxxxxx>",
+]

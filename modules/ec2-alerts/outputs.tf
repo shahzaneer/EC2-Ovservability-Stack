@@ -1,5 +1,5 @@
 # =============================================================================
-# EC2 ALERTS MODULE — OUTPUTS
+# EC2 ALERTS MODULE -- OUTPUTS
 # =============================================================================
 
 output "sns_topic_arn" {
@@ -23,31 +23,31 @@ output "monitored_instances" {
 }
 
 output "cpu_alarm_arns" {
-  description = "Map of InstanceId → CPU alarm ARN"
+  description = "Map of InstanceId -> CPU alarm ARN"
   value       = { for id, alarm in aws_cloudwatch_metric_alarm.cpu_high : id => alarm.arn }
 }
 
 output "ram_alarm_arns" {
-  description = "Map of InstanceId → RAM alarm ARN"
+  description = "Map of InstanceId -> RAM alarm ARN"
   value       = { for id, alarm in aws_cloudwatch_metric_alarm.ram_high : id => alarm.arn }
 }
 
 output "disk_alarm_arns" {
-  description = "Map of InstanceId → Disk alarm ARN"
+  description = "Map of InstanceId -> Disk alarm ARN"
   value       = { for id, alarm in aws_cloudwatch_metric_alarm.disk_high : id => alarm.arn }
 }
 
 output "status_check_alarm_arns" {
-  description = "Map of InstanceId → StatusCheckFailed alarm ARN"
+  description = "Map of InstanceId -> StatusCheckFailed alarm ARN"
   value       = { for id, alarm in aws_cloudwatch_metric_alarm.status_check : id => alarm.arn }
 }
 
 output "network_alarm_arns" {
-  description = "Map of InstanceId → Network alarm ARN"
+  description = "Map of InstanceId -> Network alarm ARN"
   value       = { for id, alarm in aws_cloudwatch_metric_alarm.network_high : id => alarm.arn }
 }
 
 output "alarm_count" {
-  description = "Total number of CloudWatch alarms provisioned (5 × instance count)"
+  description = "Total number of CloudWatch alarms provisioned (5 x instance count)"
   value       = length(var.target_instance_ids) * 5
 }
