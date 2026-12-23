@@ -5,16 +5,16 @@
 # Copy .env.example → .env, fill in values, then source before applying:
 #   source .env
 #
-# No need to copy this file — instance IDs are already here.
+# Copy this file to terraform.tfvars and replace the placeholder instance IDs.
 # =============================================================================
 
 aws_region = "us-east-2"
 
 # 4 standalone instances (EKS managed node groups excluded):
-#   i-0aaaaaaaaaaaaaaa1  server-1-stg             t3.small    192.0.2.11
-#   i-0aaaaaaaaaaaaaaa2  server-2-stg             r6a.large   192.0.2.12
-#   i-0aaaaaaaaaaaaaaa3  server-3-stg          t3a.small   192.0.2.13
-#   i-0aaaaaaaaaaaaaaa4  server-4-stg    t3.small    192.0.2.14
+#   i-0aaaaaaaaaaaaaaa1  server-1-stg  t3.small    192.0.2.11
+#   i-0aaaaaaaaaaaaaaa2  server-2-stg  r6a.large   192.0.2.12
+#   i-0aaaaaaaaaaaaaaa3  server-3-stg  t3a.small   192.0.2.13
+#   i-0aaaaaaaaaaaaaaa4  server-4-stg  t3.small    192.0.2.14
 target_instance_ids = [
   "i-0aaaaaaaaaaaaaaa1",
   "i-0aaaaaaaaaaaaaaa2",

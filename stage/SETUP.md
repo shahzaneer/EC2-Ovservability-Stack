@@ -5,7 +5,7 @@
 | Detail | Value |
 | ------ | ----- |
 | AWS Region | `us-east-2` |
-| Account | 123456789012 |
+| Account | `<ACCOUNT_ID>` |
 | Instances | 4 standalone (EKS nodes excluded) |
 | Module | `../modules/ec2-alerts` |
 
@@ -40,7 +40,7 @@ Run these checks in order before `terraform apply`:
 
 ```bash
 aws sts get-caller-identity --query "Account" --output text
-# Expected: 123456789012
+# Expected: <ACCOUNT_ID>
 ```
 
 ### 2. SSM agent — all 4 instances reachable
